@@ -16,9 +16,9 @@ export function SiteNav() {
       </Link>
       <div className="flex items-center gap-5 text-muted">
         {sectionLinks.map((link) => (
-          <a key={link.href} className="hidden transition hover:text-foreground sm:inline" href={link.href}>
+          <Link key={link.href} className="hidden transition hover:text-foreground sm:inline" href={link.href}>
             {link.label}
-          </a>
+          </Link>
         ))}
         <ExternalLink className="font-medium text-foreground transition hover:text-brand" href={siteConfig.resumeUrl}>
           Resume

@@ -1,41 +1,40 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { cn } from "@/lib/utils";
 
 type RevealProps = {
   children: React.ReactNode;
-  className?: string;
   delay?: number;
 };
 
-// Content is server-rendered visible. The hidden starting state only applies once the
-// `js` class is on <html> (see app/layout.tsx), and is skipped for reduced motion.
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+// Content is server-rendered visible. Only sections still below the screen are hidden, once this is running, and each
+// is shown again when it scrolls into view. Anything the visitor can already see is left alone, so nothing blinks.
+export function Reveal({ children, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      element.dataset.revealed = "true";
-      return;
-    }
+    element.dataset.reveal = "pending";
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) {
-        element.dataset.revealed = "true";
+        element.dataset.reveal = "shown";
         observer.disconnect();
       }
     });
 
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete element.dataset.reveal;
+    };
   }, []);
 
   return (
-    <div ref={ref} className={cn("reveal", className)} style={{ "--reveal-delay": `${delay}s` } as CSSProperties}>
+    <div ref={ref} style={{ "--reveal-delay": `${delay}s` } as CSSProperties}>
       {children}
     </div>
   );

@@ -5,7 +5,6 @@ import { ExperienceList } from "@/components/home/ExperienceList";
 import { Hero } from "@/components/home/Hero";
 import { HomeSection } from "@/components/home/HomeSection";
 import { ImpactStrip } from "@/components/home/ImpactStrip";
-import { SiteNav } from "@/components/home/SiteNav";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -15,9 +14,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <Container className="flex flex-col gap-14 pb-16 sm:gap-16" size="page">
+    <Container className="flex flex-col gap-14 pb-16 pt-10 sm:gap-16 sm:pt-12" size="page">
       <div className="flex flex-col gap-10 sm:gap-12">
-        <SiteNav />
         <Hero />
         <ImpactStrip />
       </div>

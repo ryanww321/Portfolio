@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="hero-enter flex max-w-3xl flex-col gap-6 pt-6 sm:pt-10">
+    <section className="flex max-w-3xl flex-col gap-6 pt-6 sm:pt-10">
       <p className="inline-flex items-center gap-2 text-sm text-muted">
         <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
         Solutions Engineer at JC Davis Power
