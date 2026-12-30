@@ -1,11 +1,8 @@
-import { LinkButton } from "@/components/ui/LinkButton";
+import { EmailLink } from "@/components/ui/EmailLink";
+import { LinkButton, linkButtonClassName } from "@/components/ui/LinkButton";
 import { siteConfig } from "@/lib/site";
 
 export function Hero() {
-  const contact = siteConfig.email
-    ? { href: `mailto:${siteConfig.email}`, label: "Email me", external: false }
-    : { href: siteConfig.linkedinUrl, label: "Message me on LinkedIn", external: true };
-
   return (
     <section className="hero-enter flex max-w-3xl flex-col gap-6 pt-6 sm:pt-10">
       <p className="inline-flex items-center gap-2 text-sm text-muted">
@@ -22,15 +19,17 @@ export function Hero() {
         freelanced on SwiftPass in Next.js and Supabase.
       </p>
       <div className="flex flex-wrap gap-3">
-        <LinkButton external={contact.external} href={contact.href} variant="primary">
-          {contact.label}
-        </LinkButton>
-        <LinkButton external href={siteConfig.resumeUrl}>
-          Resume (PDF)
-        </LinkButton>
-        <LinkButton external href={siteConfig.githubUrl}>
-          GitHub
-        </LinkButton>
+        {siteConfig.email ? (
+          <EmailLink className={linkButtonClassName("primary")} email={siteConfig.email}>
+            Email me
+          </EmailLink>
+        ) : (
+          <LinkButton href={siteConfig.linkedinUrl} variant="primary">
+            Message me on LinkedIn
+          </LinkButton>
+        )}
+        <LinkButton href={siteConfig.resumeUrl}>Resume (PDF)</LinkButton>
+        <LinkButton href={siteConfig.githubUrl}>GitHub</LinkButton>
       </div>
     </section>
   );
