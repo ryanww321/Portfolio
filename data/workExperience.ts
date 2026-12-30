@@ -99,7 +99,7 @@ export const workExperience: WorkExperience[] = [
     slug: "sense-corp",
     role: "Salesforce Consultant",
     startDate: "Apr 2020",
-    endDate: "Jun 2021",
+    endDate: "May 2021",
     summary: "State programs in Ohio and Oklahoma. CGI acquired the company.",
     description: "Sense Corp was a consulting firm that CGI acquired in 2021. This is where I started in Salesforce.",
     rows: [
