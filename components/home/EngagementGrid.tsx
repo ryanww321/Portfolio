@@ -4,10 +4,14 @@ import { engagements } from "@/data/highlights";
 export function EngagementGrid() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {engagements.map((engagement) => (
+      {engagements.map((engagement, index) => (
         <Link
           key={engagement.title}
-          className="group flex flex-col gap-2.5 rounded-lg border border-border bg-card p-5 transition hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className={[
+            "group flex flex-col gap-2.5 rounded-lg border border-border bg-card p-5 transition hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+            // The current role leads the grid at full width; the rest pair up below it.
+            index === 0 ? "md:col-span-2" : "",
+          ].join(" ")}
           href={engagement.href}
         >
           <span className="text-xs font-semibold text-brand">{engagement.context}</span>

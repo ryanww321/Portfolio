@@ -18,6 +18,29 @@ export type WorkExperience = {
 
 export const workExperience: WorkExperience[] = [
   {
+    company: "JC Davis Power",
+    monogram: "JCD",
+    slug: "jc-davis-power",
+    section: "salesforce",
+    description: "Temporary power, climate control, and tower lighting provider.",
+    roles: [
+      {
+        title: "Solutions Engineer",
+        startDate: "Oct 2026",
+        endDate: "Present",
+      },
+    ],
+    highlights: [
+      "Designed, built and released customer purchase order tracking in Salesforce, with balances that update automatically from invoices.",
+      "Migrated existing purchase orders and linked several hundred jobs in Production with no failed rows.",
+      "Released the purchase order work in stages, holding back user access until the data was checked.",
+      "Added purchase orders to 23 shared reports, from build to Production in one day.",
+      "Fixed Production issues from root cause to release, including install PDFs that printed without their details and a user's lost delete access.",
+      "Set guardrails for Claude Code across Salesforce environments, with an AI review and human approval before Production deploys.",
+    ],
+    tools: ["Salesforce", "Flow", "Validation rules", "Permission sets", "Reports", "Gearset", "Python (data loads)", "Claude Code"],
+  },
+  {
     company: "Protopixel",
     monogram: "PP",
     slug: "protopixel",
@@ -29,7 +52,7 @@ export const workExperience: WorkExperience[] = [
         title: "Freelance Developer",
         subtitle: "SwiftPass",
         startDate: "Mar 2026",
-        endDate: "Present",
+        endDate: "Oct 2026",
       },
     ],
     highlights: [
