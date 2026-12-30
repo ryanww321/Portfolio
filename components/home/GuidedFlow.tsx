@@ -57,11 +57,11 @@ export function GuidedFlow() {
     setOptionIndex(nextOption);
   }
 
-  const question = reason?.next ? reason.next.question : "What brings you here?";
+  const question = reason?.next ? reason.next.question : "What would you like to see?";
   const answers = reason?.next ? reason.next.options : flowReasons;
 
   const panel: PanelRow[] = [
-    reason ? { label: "You are", value: reason.short, status: "known" } : { label: "You are", value: "asking now", status: "waiting" },
+    reason ? { label: "Interest", value: reason.short, status: "known" } : { label: "Interest", value: "asking now", status: "waiting" },
     ...flowReasons.flatMap((item): PanelRow[] => {
       if (!item.next) return [];
       if (!reason) return [{ label: item.next.fact, value: "waiting", status: "waiting" }];
@@ -76,7 +76,7 @@ export function GuidedFlow() {
 
   const emailBody = [
     "Hi Ryan,",
-    `${ending?.opening} I read about this work of yours: ${matches.map((match) => match.title).join(" / ")}.`,
+    `${ending?.opening} ${matches.length === 1 ? "This stood out" : "These stood out"}: ${matches.map((match) => match.title).join(" / ")}.`,
     "",
   ].join("\n\n");
 
