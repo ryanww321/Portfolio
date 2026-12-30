@@ -1,22 +1,46 @@
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { certifications } from "@/data/certifications";
+import { education, salesforceCertifications } from "@/data/certifications";
+
+type CredentialRowProps = {
+  title: string;
+  detail?: string;
+  year?: string;
+  href?: string;
+};
+
+function CredentialRow({ title, detail, year, href }: CredentialRowProps) {
+  return (
+    <li className="flex items-baseline justify-between gap-4 border-t border-ink py-2.5 text-[1.1875rem] leading-snug">
+      <div>
+        {href ? (
+          <ExternalLink className="inline-block py-1 font-bold underline decoration-1 hover:text-link-hover hover:decoration-2" href={href}>
+            {title}
+          </ExternalLink>
+        ) : (
+          <span className="inline-block py-1 font-bold">{title}</span>
+        )}
+        {detail ? <span className="block pb-1">{detail}</span> : null}
+      </div>
+      {year ? <span className="shrink-0 font-mono text-base text-quiet">{year}</span> : null}
+    </li>
+  );
+}
 
 export function CertificationList() {
   return (
-    <ul className="grid gap-x-8 sm:grid-cols-2">
-      {certifications.map((certification) => (
-        <li key={`${certification.title}-${certification.issued}`} className="border-t border-border">
-          <ExternalLink
-            className="flex items-baseline justify-between gap-4 py-3 text-sm transition hover:text-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
-            href={certification.credentialUrl}
-          >
-            <span className="min-w-0">
-              <span className="block font-medium text-foreground">{certification.title}</span>
-              <span className="text-muted">{certification.issuer}</span>
-            </span>
-            <span className="shrink-0 font-mono text-xs tabular-nums text-muted">{certification.issued}</span>
-          </ExternalLink>
-        </li>
+    <ul>
+      {salesforceCertifications.map((item) => (
+        <CredentialRow key={item.title} href={item.credentialUrl} title={item.title} year={item.issued} />
+      ))}
+    </ul>
+  );
+}
+
+export function EducationList() {
+  return (
+    <ul>
+      {education.map((item) => (
+        <CredentialRow key={item.title} detail={item.school} href={item.credentialUrl} title={item.title} year={item.year} />
       ))}
     </ul>
   );

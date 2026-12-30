@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { WorkPageShell } from "@/components/work/WorkPageShell";
+import { CaseStudyPage } from "@/components/work/CaseStudyPage";
+import { EmployerPage } from "@/components/work/EmployerPage";
+import { caseStudies, getCaseStudy } from "@/data/projects";
 import { getWorkExperience, workExperience } from "@/data/workExperience";
 import { sharePreview } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -11,40 +13,30 @@ type WorkPageProps = {
   }>;
 };
 
-export function generateStaticParams() {
-  return workExperience.map((work) => ({ slug: work.slug }));
-}
+export const dynamicParams = false;
 
-function WorkBulletList({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-col gap-5">
-      {items.map((item) => (
-        <li key={item} className="grid grid-cols-[0.75rem_minmax(0,1fr)] gap-3 leading-relaxed text-foreground/90">
-          <span aria-hidden="true" className="mt-[0.7em] h-1.5 w-1.5 rounded-full bg-brand" />
-          <p className="break-words text-pretty">{item}</p>
-        </li>
-      ))}
-    </ul>
-  );
+export function generateStaticParams() {
+  return [...workExperience, ...caseStudies].map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({ params }: WorkPageProps): Promise<Metadata> {
   const { slug } = await params;
   const work = getWorkExperience(slug);
+  const study = getCaseStudy(slug);
 
-  if (!work) {
+  if (!work && !study) {
     return {};
   }
 
-  const role = work.roles[0];
-  const path = `/work/${work.slug}`;
-  const description = role ? `${role.title} at ${work.company}. ${work.description}` : work.description;
+  const title = work?.company ?? study?.title ?? "";
+  const description = work ? `Ryan Whitcomb, ${work.role} at ${work.company}. ${work.description}` : (study?.description ?? "");
+  const path = `/work/${slug}`;
 
   return {
-    title: work.company,
+    title,
     description,
     alternates: { canonical: path },
-    ...sharePreview({ title: `${work.company} | ${siteConfig.name}`, description, path }),
+    ...sharePreview({ title: `${title} | ${siteConfig.name}`, description, path }),
   };
 }
 
@@ -52,13 +44,15 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const { slug } = await params;
   const work = getWorkExperience(slug);
 
-  if (!work) {
-    notFound();
+  if (work) {
+    return <EmployerPage work={work} />;
   }
 
-  return (
-    <WorkPageShell work={work}>
-      <WorkBulletList items={work.highlights} />
-    </WorkPageShell>
-  );
+  const study = getCaseStudy(slug);
+
+  if (study) {
+    return <CaseStudyPage study={study} />;
+  }
+
+  notFound();
 }

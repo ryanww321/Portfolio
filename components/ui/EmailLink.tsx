@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { cn } from "@/lib/utils";
 
 // Height of the note plus its gap from the link, in pixels.
-const NOTE_SPACE = 34;
+const NOTE_SPACE = 44;
 const NOTE_DURATION = 5000;
 // Matches the note's fade, so the text doesn't vanish while it fades out.
 const NOTE_FADE = 200;
@@ -13,7 +13,20 @@ type EmailLinkProps = {
   email: string;
   children: ReactNode;
   className?: string;
+  /** Prefills the message in the visitor's mail app. */
+  subject?: string;
+  body?: string;
 };
+
+function mailtoHref(email: string, subject?: string, body?: string) {
+  const fields = [
+    subject ? `subject=${encodeURIComponent(subject)}` : null,
+    // Mail apps expect CRLF line breaks in a mailto body.
+    body ? `body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}` : null,
+  ].filter(Boolean);
+
+  return `mailto:${email}${fields.length ? `?${fields.join("&")}` : ""}`;
+}
 
 /**
  * A mailto link that also copies the address and shows it.
@@ -22,7 +35,7 @@ type EmailLinkProps = {
  * example), so every click shows the address, copied to the clipboard when the browser allows it. The mailto
  * still opens the visitor's mail app when they have one.
  */
-export function EmailLink({ email, children, className }: EmailLinkProps) {
+export function EmailLink({ email, children, className, subject, body }: EmailLinkProps) {
   const [visible, setVisible] = useState(false);
   const [outcome, setOutcome] = useState<"copied" | "not-copied" | null>(null);
   const [below, setBelow] = useState(false);
@@ -64,14 +77,14 @@ export function EmailLink({ email, children, className }: EmailLinkProps) {
 
   return (
     <span className="relative inline-flex">
-      <a className={className} href={`mailto:${email}`} onClick={handleClick}>
+      <a className={className} href={mailtoHref(email, subject, body)} onClick={handleClick}>
         {children}
       </a>
       {/* Hidden with opacity alone: visibility or display would take the live region away from screen readers. */}
       <span
         className={cn(
-          "absolute left-0 z-20 whitespace-nowrap rounded-md border border-border bg-card px-3 py-1 text-xs text-muted shadow-sm transition-opacity duration-200",
-          below ? "top-full mt-1" : "bottom-full mb-1",
+          "absolute left-0 z-20 whitespace-nowrap border-2 border-ink bg-ground px-3 py-1 text-base font-normal leading-snug text-ink transition-opacity duration-200",
+          below ? "top-full mt-1.5" : "bottom-full mb-1.5",
           visible ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         role="status"
@@ -79,7 +92,7 @@ export function EmailLink({ email, children, className }: EmailLinkProps) {
         {outcome ? (
           <>
             {outcome === "copied" ? "Copied " : "Email "}
-            <span className="select-all font-medium text-foreground">{email}</span>
+            <span className="select-all font-semibold">{email}</span>
           </>
         ) : null}
       </span>

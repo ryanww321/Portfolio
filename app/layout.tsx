@@ -1,29 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist_Mono, Instrument_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import type { ReactNode } from "react";
-import { SiteNav } from "@/components/home/SiteNav";
 import { Footer } from "@/components/layout/Footer";
-import { Container } from "@/components/ui/Container";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { sharePreview } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 import "@/styles/globals.css";
 
-const bodyFont = Instrument_Sans({
+// The width axis draws the condensed headings and the normal-width text from one file. The stand-in fonts for each
+// width are in globals.css, because the automatic one only fits the normal width.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-body",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-const displayFont = Bricolage_Grotesque({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-display-face",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: "400",
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -55,27 +52,25 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1020" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#16191c" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${bodyFont.variable} ${displayFont.variable} ${geistMono.variable}`}>
-      <body className="bg-background text-foreground antialiased">
+    <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${plexMono.variable}`}>
+      <body className="flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-foreground"
+          className="button button-solid sr-only focus:not-sr-only focus:fixed! focus:left-4! focus:top-4! focus:z-[100] focus:px-6! focus:py-3!"
         >
           Skip to content
         </a>
-        <header>
-          <Container size="page">
-            <SiteNav />
-          </Container>
-        </header>
-        <main id="main-content">{children}</main>
+        <SiteHeader />
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

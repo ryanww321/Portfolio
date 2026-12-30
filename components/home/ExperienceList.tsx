@@ -3,36 +3,29 @@ import { workExperience } from "@/data/workExperience";
 
 export function ExperienceList() {
   return (
-    <ul className="flex flex-col">
-      {workExperience.map((work) => {
-        const role = work.roles[0];
-
-        return (
-          <li key={work.slug} className="border-t border-border first:border-t-0">
+    <ul className="border-b-3 border-ink">
+      {workExperience.map((work) => (
+        <li
+          key={work.slug}
+          className="group relative grid items-baseline gap-x-10 gap-y-1.5 border-t-3 border-ink pb-6 pt-5 md:grid-cols-2 lg:grid-cols-3"
+        >
+          <h3 className="heading text-[2rem] leading-[1.05]!">
             <Link
-              className="group -mx-3 grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-md px-3 py-3.5 transition hover:bg-accent-transparent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+              className="no-underline decoration-3 after:absolute after:inset-0 group-hover:underline focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-ink"
               href={`/work/${work.slug}`}
             >
-              <span
-                aria-hidden="true"
-                className="row-span-2 grid h-10 w-10 place-items-center rounded-lg border border-border bg-card font-mono text-[11px] font-medium text-brand sm:row-span-1"
-              >
-                {work.monogram}
-              </span>
-              <span className="min-w-0">
-                <span className="font-semibold text-foreground">{work.company}</span>{" "}
-                <span className="text-muted">
-                  {role.title}
-                  {role.subtitle ? `, ${role.subtitle}` : ""}
-                </span>
-              </span>
-              <span className="font-mono text-xs tabular-nums text-muted sm:text-right">
-                {role.startDate} – {role.endDate}
-              </span>
+              {work.company}
             </Link>
-          </li>
-        );
-      })}
+          </h3>
+          <p>
+            <span className="block text-[1.1875rem] font-bold leading-snug">{work.role}</span>
+            <span className="font-mono text-base text-quiet">
+              {work.startDate} to {work.endDate}
+            </span>
+          </p>
+          <p className="text-pretty md:col-span-2 lg:col-span-1">{work.summary}</p>
+        </li>
+      ))}
     </ul>
   );
 }
