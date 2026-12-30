@@ -20,6 +20,14 @@ export const impactStats: ImpactStat[] = [
 
 export const engagements: Engagement[] = [
   {
+    context: "JC Davis Power · Purchase orders",
+    title: "Customer purchase order tracking",
+    summary:
+      "Designed, built and released purchase order tracking in Salesforce, with balances that update automatically from invoices. Migrated existing orders and linked several hundred jobs in Production with no failed rows.",
+    tags: ["Salesforce", "Flow", "Data migration"],
+    href: "/work/jc-davis-power",
+  },
+  {
     context: "CGI · Texas licensing",
     title: "Omnistudio Solution Architect and Scrum Lead",
     summary:
