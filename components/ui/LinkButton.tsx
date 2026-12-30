@@ -21,7 +21,7 @@ const variantClasses: Record<LinkButtonVariant, string> = {
 
 export function linkButtonClassName(variant: LinkButtonVariant = "secondary", className?: string) {
   return cn(
-    "inline-flex h-11 items-center justify-center rounded-md border px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "inline-flex h-11 items-center justify-center rounded-md border px-5 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     variantClasses[variant],
     className,
   );

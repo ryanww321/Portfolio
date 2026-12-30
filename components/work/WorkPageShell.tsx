@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteNav } from "@/components/home/SiteNav";
 import { Container } from "@/components/ui/Container";
 import type { WorkExperience } from "@/data/workExperience";
 
@@ -12,8 +11,6 @@ type WorkPageShellProps = {
 export function WorkPageShell({ work, children }: WorkPageShellProps) {
   return (
     <Container className="flex flex-col pb-16" size="page">
-      <SiteNav />
-
       <article className="flex flex-col gap-10 pt-6 sm:pt-10">
         <header className="flex flex-col gap-5 border-b border-border pb-8">
           <Link className="w-fit text-sm text-muted transition hover:text-foreground" href="/#experience">

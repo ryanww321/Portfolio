@@ -9,13 +9,4 @@ export const siteConfig = {
   resumeUrl: "/resume.pdf",
   // Public contact address. While empty, the primary call to action points to LinkedIn.
   email: "ryanww321@gmail.com",
-  navItems: [
-    { href: "/", label: "Home" },
-    { href: "/work/jc-davis-power", label: "JC Davis Power" },
-    { href: "/work/protopixel", label: "Protopixel" },
-    { href: "/work/cgi", label: "CGI" },
-    { href: "/work/sense-corp", label: "Sense Corp" },
-    { href: "/work/dealer-com", label: "Dealer.com" },
-    { href: "/site", label: "Site info" },
-  ],
 } as const;

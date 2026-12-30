@@ -4,7 +4,10 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { cn } from "@/lib/utils";
 
 // Height of the note plus its gap from the link, in pixels.
-const NOTE_SPACE = 44;
+const NOTE_SPACE = 34;
+const NOTE_DURATION = 5000;
+// Matches the note's fade, so the text doesn't vanish while it fades out.
+const NOTE_FADE = 200;
 
 type EmailLinkProps = {
   email: string;
@@ -21,23 +24,32 @@ type EmailLinkProps = {
  */
 export function EmailLink({ email, children, className }: EmailLinkProps) {
   const [visible, setVisible] = useState(false);
-  // Kept after the note hides, so the text doesn't vanish while it fades out.
-  const [copied, setCopied] = useState<boolean | null>(null);
-  const [above, setAbove] = useState(false);
-  const hideTimer = useRef<number | undefined>(undefined);
+  const [outcome, setOutcome] = useState<"copied" | "not-copied" | null>(null);
+  const [below, setBelow] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => window.clearTimeout(hideTimer.current), []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function showNote(wasCopied: boolean) {
-    setCopied(wasCopied);
-    setVisible(true);
-    window.clearTimeout(hideTimer.current);
-    hideTimer.current = window.setTimeout(() => setVisible(false), 5000);
+  function showNote(copied: boolean) {
+    window.clearTimeout(timer.current);
+    // A frame after the old text was cleared, so screen readers announce a repeat click too.
+    window.requestAnimationFrame(() => {
+      setOutcome(copied ? "copied" : "not-copied");
+      setVisible(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(hideNote, NOTE_DURATION);
+    });
+  }
+
+  function hideNote() {
+    setVisible(false);
+    timer.current = window.setTimeout(() => setOutcome(null), NOTE_FADE);
   }
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    // Below the link unless that would be off-screen, as it is for the footer or a button at the screen's edge.
-    setAbove(event.currentTarget.getBoundingClientRect().bottom + NOTE_SPACE > window.innerHeight);
+    // Above the link, where it can't cover the buttons that wrap below it on a phone, unless there is no room.
+    setBelow(event.currentTarget.getBoundingClientRect().top < NOTE_SPACE);
+    setOutcome(null);
 
     // The click's default action (opening the mail app) is left alone; this only adds feedback.
     if (navigator.clipboard?.writeText) {
@@ -55,17 +67,18 @@ export function EmailLink({ email, children, className }: EmailLinkProps) {
       <a className={className} href={`mailto:${email}`} onClick={handleClick}>
         {children}
       </a>
+      {/* Hidden with opacity alone: visibility or display would take the live region away from screen readers. */}
       <span
         className={cn(
-          "absolute left-0 z-20 whitespace-nowrap rounded-md border border-border bg-card px-3 py-1.5 text-xs text-muted shadow-sm transition-[opacity,visibility] duration-200",
-          above ? "bottom-full mb-2" : "top-full mt-2",
-          visible ? "visible opacity-100" : "invisible opacity-0",
+          "absolute left-0 z-20 whitespace-nowrap rounded-md border border-border bg-card px-3 py-1 text-xs text-muted shadow-sm transition-opacity duration-200",
+          below ? "top-full mt-1" : "bottom-full mb-1",
+          visible ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         role="status"
       >
-        {copied !== null ? (
+        {outcome ? (
           <>
-            {copied ? "Copied " : "Email "}
+            {outcome === "copied" ? "Copied " : "Email "}
             <span className="select-all font-medium text-foreground">{email}</span>
           </>
         ) : null}

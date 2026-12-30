@@ -9,15 +9,9 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-card: var(--card);
-  --color-card-strong: var(--card-strong);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
   --color-accent-transparent: var(--accent-transparent);
   --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
   --color-brand-foreground: var(--brand-foreground);
-  --color-success: #6ee7b7;
-  --color-warning: #fbbf24;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", monospace;
@@ -30,32 +24,28 @@
   --muted: #51607a;
   --border: #dbe2ec;
   --card: #ffffff;
-  --card-strong: #eef2f7;
-  --accent: #eef2f7;
-  --accent-soft: #dbe2ec;
   --accent-transparent: rgb(14 26 43 / 5%);
   --brand: #0b5cab;
-  --brand-soft: #e3edf8;
   --brand-foreground: #ffffff;
   --padding-pageMargin: 16px;
-  --text-base: 16px;
-  --icon-size: 18px;
 }
 
-.dark {
-  color-scheme: dark;
-  --background: #0a1020;
-  --foreground: #e6ebf3;
-  --muted: #98a4b8;
-  --border: rgb(255 255 255 / 11%);
-  --card: #111a2c;
-  --card-strong: #172238;
-  --accent: #172238;
-  --accent-soft: #3a4864;
-  --accent-transparent: rgb(255 255 255 / 6%);
-  --brand: #6aa8f5;
-  --brand-soft: rgb(106 168 245 / 12%);
-  --brand-foreground: #0a1020;
+/*
+ * The site always follows the system setting, so this needs no script and is right from the first paint. Paper stays
+ * light: browsers drop backgrounds when printing, which would leave pale text on white.
+ */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0a1020;
+    --foreground: #e6ebf3;
+    --muted: #98a4b8;
+    --border: rgb(255 255 255 / 11%);
+    --card: #111a2c;
+    --accent-transparent: rgb(255 255 255 / 6%);
+    --brand: #6aa8f5;
+    --brand-foreground: #0a1020;
+  }
 }
 
 html {
@@ -68,7 +58,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  font-size: var(--text-base);
+  font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0;
   text-rendering: optimizeLegibility;
@@ -79,7 +69,7 @@ body {
 
 ::selection {
   background: color-mix(in oklch, var(--foreground) 18%, transparent);
-  color: var(--background);
+  color: var(--foreground);
 }
 
 a {
@@ -94,73 +84,28 @@ a {
   text-wrap: pretty;
 }
 
-.icon-size {
-  height: var(--icon-size);
-  width: var(--icon-size);
-}
-
-.uline {
-  text-decoration-line: underline;
-  text-decoration-color: color-mix(in oklch, var(--color-muted) 55%, transparent);
-  text-decoration-thickness: 0.5px;
-  text-underline-offset: 4px;
-  transition: color 180ms ease, text-decoration-color 180ms ease;
-}
-
-.uline:hover {
-  text-decoration-color: var(--color-muted);
-}
-
-.reveal {
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
-}
-
-.js .reveal:not([data-revealed]) {
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(10px) scale(0.995);
-}
-
-.js .hero-enter {
-  animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes hero-enter {
-  from {
+/*
+ * Sections below the fold ease in on scroll. Reveal only sets data-reveal once it is running in the browser, and the
+ * hidden state is for screens only, so the content always shows without scripts, in print, and with reduced motion.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] {
     opacity: 0;
-    filter: blur(4px);
-    transform: scale(0.995);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transition: none;
+    filter: blur(8px);
+    transform: translateY(10px) scale(0.995);
   }
 
-  .js .reveal:not([data-revealed]) {
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
-
-  .js .hero-enter {
-    animation: none;
+  [data-reveal="shown"] {
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      filter 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
   }
 }
 
 @media (min-width: 640px) {
   :root {
     --padding-pageMargin: 24px;
-  }
-}
-
-@media (pointer: coarse) {
-  :root {
-    --icon-size: 24px;
   }
 }
 

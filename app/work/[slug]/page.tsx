@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WorkPageShell } from "@/components/work/WorkPageShell";
 import { getWorkExperience, workExperience } from "@/data/workExperience";
+import { sharePreview } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
 
 type WorkPageProps = {
   params: Promise<{
@@ -35,11 +37,14 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   }
 
   const role = work.roles[0];
+  const path = `/work/${work.slug}`;
+  const description = role ? `${role.title} at ${work.company}. ${work.description}` : work.description;
 
   return {
     title: work.company,
-    description: role ? `${role.title} at ${work.company}. ${work.description}` : work.description,
-    alternates: { canonical: `/work/${work.slug}` },
+    description,
+    alternates: { canonical: path },
+    ...sharePreview({ title: `${work.company} | ${siteConfig.name}`, description, path }),
   };
 }
 

@@ -9,7 +9,6 @@ export type WorkExperience = {
   company: string;
   monogram: string;
   slug: string;
-  section: "salesforce" | "modernWeb" | "earlier";
   description: string;
   roles: WorkExperienceRole[];
   highlights: string[];
@@ -21,7 +20,6 @@ export const workExperience: WorkExperience[] = [
     company: "JC Davis Power",
     monogram: "JCD",
     slug: "jc-davis-power",
-    section: "salesforce",
     description: "Temporary power, climate control, and tower lighting provider.",
     roles: [
       {
@@ -44,7 +42,6 @@ export const workExperience: WorkExperience[] = [
     company: "Protopixel",
     monogram: "PP",
     slug: "protopixel",
-    section: "modernWeb",
     description:
       "SwiftPass is a passport and visa customer portal serving travelers, partner businesses, and review staff.",
     roles: [
@@ -68,7 +65,6 @@ export const workExperience: WorkExperience[] = [
     company: "CGI",
     monogram: "CGI",
     slug: "cgi",
-    section: "salesforce",
     description: "Global IT business and consulting firm.",
     roles: [
       {
@@ -93,7 +89,6 @@ export const workExperience: WorkExperience[] = [
     company: "Sense Corp",
     monogram: "SC",
     slug: "sense-corp",
-    section: "salesforce",
     description: "Boutique consulting firm acquired by CGI.",
     roles: [
       {
@@ -113,7 +108,6 @@ export const workExperience: WorkExperience[] = [
     company: "Dealer.com (Cox Automotive)",
     monogram: "DC",
     slug: "dealer-com",
-    section: "earlier",
     description: "Automotive digital marketing platform for car dealerships.",
     roles: [
       {
@@ -130,10 +124,6 @@ export const workExperience: WorkExperience[] = [
     tools: ["Implementation", "Data migration", "Client delivery", "QA", "Launch planning"],
   },
 ];
-
-export const salesforceWork = workExperience.filter((item) => item.section === "salesforce");
-export const modernWebWork = workExperience.filter((item) => item.section === "modernWeb");
-export const earlierWork = workExperience.filter((item) => item.section === "earlier");
 
 export function getWorkExperience(slug: string) {
   return workExperience.find((item) => item.slug === slug);

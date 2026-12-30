@@ -8,7 +8,7 @@ export function EngagementGrid() {
         <Link
           key={engagement.title}
           className={[
-            "group flex flex-col gap-2.5 rounded-lg border border-border bg-card p-5 transition hover:border-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+            "group flex flex-col gap-2.5 rounded-lg border border-border bg-card p-5 transition hover:border-brand/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand",
             // The current role leads the grid at full width; the rest pair up below it.
             index === 0 ? "md:col-span-2" : "",
           ].join(" ")}

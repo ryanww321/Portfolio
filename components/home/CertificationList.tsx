@@ -7,7 +7,7 @@ export function CertificationList() {
       {certifications.map((certification) => (
         <li key={`${certification.title}-${certification.issued}`} className="border-t border-border">
           <ExternalLink
-            className="flex items-baseline justify-between gap-4 py-3 text-sm transition hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            className="flex items-baseline justify-between gap-4 py-3 text-sm transition hover:text-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
             href={certification.credentialUrl}
           >
             <span className="min-w-0">

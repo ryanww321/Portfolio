@@ -10,7 +10,7 @@ export function ExperienceList() {
         return (
           <li key={work.slug} className="border-t border-border first:border-t-0">
             <Link
-              className="group -mx-3 grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-md px-3 py-3.5 transition hover:bg-accent-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+              className="group -mx-3 grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-md px-3 py-3.5 transition hover:bg-accent-transparent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
               href={`/work/${work.slug}`}
             >
               <span
