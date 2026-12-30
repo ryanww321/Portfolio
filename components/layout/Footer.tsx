@@ -4,30 +4,29 @@ import { ExternalLink } from "@/components/ui/ExternalLink";
 import { siteConfig } from "@/lib/site";
 
 const footerLinks = [
+  { href: siteConfig.resumeUrl, label: "Resume (PDF)" },
   { href: siteConfig.linkedinUrl, label: "LinkedIn" },
   { href: siteConfig.githubUrl, label: "GitHub" },
-  { href: siteConfig.resumeUrl, label: "Resume (PDF)" },
 ];
+
+const linkClassName = "inline-block py-2 font-semibold underline decoration-1 hover:text-signal hover:decoration-2";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <Container className="flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between" size="page">
-        <p className="text-muted">
-          {siteConfig.name} · Salesforce, Omnistudio, and modern web
-        </p>
-        <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5 gap-y-2">
-          {siteConfig.email ? (
-            <EmailLink className="font-medium text-foreground transition hover:text-brand" email={siteConfig.email}>
-              Email
-            </EmailLink>
-          ) : null}
+    <footer className="on-slab flex-auto bg-slab text-on-slab" id="contact">
+      <Container className="flex flex-wrap items-baseline justify-between gap-x-16 gap-y-6 py-12 sm:py-16">
+        <h2 className="heading heading-md">Contact</h2>
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-1">
+          <EmailLink className={linkClassName} email={siteConfig.email}>
+            {siteConfig.email}
+          </EmailLink>
           {footerLinks.map((link) => (
-            <ExternalLink key={link.label} className="font-medium text-foreground transition hover:text-brand" href={link.href}>
+            <ExternalLink key={link.label} className={linkClassName} href={link.href}>
               {link.label}
             </ExternalLink>
           ))}
-        </nav>
+          <p className="py-2 text-on-slab-quiet">Dallas, Texas</p>
+        </div>
       </Container>
     </footer>
   );

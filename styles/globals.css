@@ -1,33 +1,42 @@
 @import "tailwindcss";
 
-@theme {
-  --tracking-normal: 0em;
-  --tracking-wide: 0.025em;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-card: var(--card);
-  --color-accent-transparent: var(--accent-transparent);
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", monospace;
+/*
+ * Colour roles. "ground/ink" is the page, "soft" the grey band, "slab" the black panels, "accent" the safety orange.
+ * Text on orange is always near-black (on-accent): white on this orange fails contrast.
+ */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-soft: var(--soft);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-link-hover: var(--link-hover);
+  --color-slab: var(--slab);
+  --color-on-slab: var(--on-slab);
+  --color-on-slab-quiet: var(--on-slab-quiet);
+  --color-slab-rule: var(--slab-rule);
+  --color-signal: var(--signal);
+  --font-sans: var(--font-archivo), "Archivo Fallback Text", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), Menlo, Consolas, monospace;
 }
 
 :root {
   color-scheme: light;
-  --background: #f6f8fb;
-  --foreground: #0e1a2b;
-  --muted: #51607a;
-  --border: #dbe2ec;
-  --card: #ffffff;
-  --accent-transparent: rgb(14 26 43 / 5%);
-  --brand: #0b5cab;
-  --brand-foreground: #ffffff;
-  --padding-pageMargin: 16px;
+  --ground: #ffffff;
+  --ink: #16191c;
+  --quiet: #4a5158;
+  --soft: #eceef0;
+  --tint: #ffd9c2;
+  --accent: #e8590c;
+  --on-accent: #0f1113;
+  --link-hover: #c2410c;
+  --slab: #16191c;
+  --on-slab: #ffffff;
+  --on-slab-quiet: #d3d8dc;
+  --slab-rule: #4a5158;
+  --signal: #ff8a3d;
 }
 
 /*
@@ -37,75 +46,209 @@
 @media screen and (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #0a1020;
-    --foreground: #e6ebf3;
-    --muted: #98a4b8;
-    --border: rgb(255 255 255 / 11%);
-    --card: #111a2c;
-    --accent-transparent: rgb(255 255 255 / 6%);
-    --brand: #6aa8f5;
-    --brand-foreground: #0a1020;
+    --ground: #16191c;
+    --ink: #f4f5f6;
+    --quiet: #b4bbc2;
+    --soft: #22272b;
+    --tint: #57260c;
+    --link-hover: #ff8a3d;
+    --slab: #0a0c0d;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  scrollbar-gutter: stable;
-}
-
-body {
-  min-height: 100svh;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-text-size-adjust: 100%;
-}
-
-::selection {
-  background: color-mix(in oklch, var(--foreground) 18%, transparent);
-  color: var(--foreground);
-}
-
-a {
-  text-underline-offset: 0.25em;
-}
-
-.text-balance {
-  text-wrap: balance;
-}
-
-.text-pretty {
-  text-wrap: pretty;
-}
-
-/*
- * Sections below the fold ease in on scroll. Reveal only sets data-reveal once it is running in the browser, and the
- * hidden state is for screens only, so the content always shows without scripts, in print, and with reduced motion.
- */
-@media screen and (prefers-reduced-motion: no-preference) {
-  [data-reveal="pending"] {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(10px) scale(0.995);
-  }
-
-  [data-reveal="shown"] {
-    transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-      filter 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
-  }
-}
-
-@media (min-width: 640px) {
+/* Without backgrounds, the black panels print as dark text on white. */
+@media print {
   :root {
-    --padding-pageMargin: 24px;
+    --slab: #ffffff;
+    --on-slab: #16191c;
+    --on-slab-quiet: #4a5158;
+    --signal: #a8380a;
+  }
+}
+
+/* The drawings are painted with these roles, and Windows contrast themes don't repaint SVG shapes on their own. */
+@media (forced-colors: active) {
+  :root {
+    --ground: Canvas;
+    --ink: CanvasText;
+    --accent: Canvas;
+    --on-accent: CanvasText;
+  }
+}
+
+/* Stand-ins that take up the same space as Archivo, so nothing moves when the font arrives. */
+@font-face {
+  font-family: "Archivo Fallback Text";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 98.38%;
+  ascent-override: 89.25%;
+  descent-override: 21.35%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback Heading";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 800;
+  size-adjust: 80.97%;
+  ascent-override: 108.44%;
+  descent-override: 25.94%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100svh;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+
+  /* On paper, everything measured in rem shrinks to about 10 point text, and nothing is cut in half by a page end. */
+  @media print {
+    html {
+      font-size: 75%;
+    }
+
+    article,
+    li,
+    footer,
+    dl > div {
+      break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+  }
+
+  /* An outline and not a shadow, so it also shows in Windows contrast themes. */
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--on-accent);
+  }
+}
+
+@layer components {
+  /* The resume's heading style: Archivo at its condensed width. */
+  .heading {
+    font-family: var(--font-archivo), "Archivo Fallback Heading", "Arial Narrow", Arial, sans-serif;
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .heading-xl {
+    font-size: clamp(3.125rem, 8.6vw, 7.625rem);
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+  }
+
+  .heading-lg {
+    font-size: clamp(2.75rem, 5.4vw, 4.75rem);
+  }
+
+  .heading-md {
+    font-size: clamp(2.125rem, 4vw, 3.375rem);
+  }
+
+  .hazard-stripe {
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, #16191c 0 14px, #e8590c 14px 28px);
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--ink);
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button-solid {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .button-line {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    .button-solid:hover {
+      border-color: #c2410c;
+      background: #c2410c;
+      color: #ffffff;
+    }
+
+    .button-line:hover {
+      background: var(--ink);
+      color: var(--ground);
+    }
+  }
+
+  /* Focus rings need the opposite colour on the panels that swap theirs. */
+  .on-slab :focus-visible {
+    outline-color: var(--on-slab);
+  }
+
+  .on-accent {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* A newly known answer slides into the flow's panel, to show it was carried over from the question. */
+  .carried {
+    animation: carried 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes carried {
+    from {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+    }
+  }
+
+  /* The guided flow can't run without scripts. */
+  @media (scripting: none) {
+    .needs-script {
+      display: none;
+    }
+  }
+
+  @media print {
+    .button-solid {
+      background: none;
+      color: var(--ink);
+    }
   }
 }
 

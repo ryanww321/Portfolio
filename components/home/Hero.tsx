@@ -1,36 +1,27 @@
+import { Container } from "@/components/ui/Container";
 import { EmailLink } from "@/components/ui/EmailLink";
-import { LinkButton, linkButtonClassName } from "@/components/ui/LinkButton";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { siteConfig } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="flex max-w-3xl flex-col gap-6 pt-6 sm:pt-10">
-      <p className="inline-flex items-center gap-2 text-sm text-muted">
-        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-        Solutions Engineer at JC Davis Power
-      </p>
-      <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.25rem]">
-        Salesforce solutions engineer with six years of <span className="text-brand">Salesforce and Omnistudio</span> delivery, building with
-        AI-assisted workflows.
-      </h1>
-      <p className="max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-        I take Salesforce changes from discovery and data model through to Production. Before JC Davis, as a Senior Salesforce Consultant and
-        Omnistudio Solution Architect, I designed guided Omniscripts, Experience Cloud portals, and the data architecture under them. I also
-        freelanced on SwiftPass in Next.js and Supabase.
-      </p>
-      <div className="flex flex-wrap gap-3">
-        {siteConfig.email ? (
-          <EmailLink className={linkButtonClassName("primary")} email={siteConfig.email}>
-            Email me
-          </EmailLink>
-        ) : (
-          <LinkButton href={siteConfig.linkedinUrl} variant="primary">
-            Message me on LinkedIn
-          </LinkButton>
-        )}
-        <LinkButton href={siteConfig.resumeUrl}>Resume (PDF)</LinkButton>
-        <LinkButton href={siteConfig.githubUrl}>GitHub</LinkButton>
-      </div>
+    <section>
+      <Container className="flex flex-col gap-7 pb-12 pt-8 sm:gap-10 sm:pb-16 sm:pt-14">
+        <h1 className="heading heading-xl">I take Salesforce systems from data model to Production.</h1>
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-7">
+          <p className="max-w-[40rem] flex-[1_1_21rem] text-xl leading-normal text-pretty">
+            I&apos;m a Solutions Engineer at JC Davis Power, with six years in Salesforce and Omnistudio. I build with Claude Code, and nothing it
+            writes reaches Production without an AI review and a person&apos;s approval.
+          </p>
+          <div className="flex flex-wrap gap-3 *:flex-auto">
+            <EmailLink className="button button-solid w-full" email={siteConfig.email}>
+              Email me
+            </EmailLink>
+            <LinkButton href={siteConfig.resumeUrl}>Resume (PDF)</LinkButton>
+            <LinkButton href={siteConfig.linkedinUrl}>LinkedIn</LinkButton>
+          </div>
+        </div>
+      </Container>
     </section>
   );
 }

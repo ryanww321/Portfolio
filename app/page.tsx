@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { CertificationList } from "@/components/home/CertificationList";
-import { EngagementGrid } from "@/components/home/EngagementGrid";
+import { CertificationList, EducationList } from "@/components/home/CertificationList";
 import { ExperienceList } from "@/components/home/ExperienceList";
+import { GuidedFlow } from "@/components/home/GuidedFlow";
 import { Hero } from "@/components/home/Hero";
-import { HomeSection } from "@/components/home/HomeSection";
-import { ImpactStrip } from "@/components/home/ImpactStrip";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
+import { FactsBar } from "@/components/work/FactsBar";
+import { ProjectCard, ProjectGrid } from "@/components/work/ProjectCard";
+import { homeFacts, projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -14,29 +14,41 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <Container className="flex flex-col gap-14 pb-16 pt-10 sm:gap-16 sm:pt-12" size="page">
-      <div className="flex flex-col gap-10 sm:gap-12">
-        <Hero />
-        <ImpactStrip />
-      </div>
+    <>
+      <Hero />
+      <GuidedFlow />
+      <FactsBar facts={homeFacts} label="Results" />
 
-      <Reveal delay={0.04}>
-        <HomeSection id="engagements" title="Selected engagements">
-          <EngagementGrid />
-        </HomeSection>
-      </Reveal>
+      <section id="work">
+        <Container className="flex flex-col gap-9 py-14 sm:py-24">
+          <h2 className="heading heading-lg">Work</h2>
+          <ProjectGrid>
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </ProjectGrid>
+        </Container>
+      </section>
 
-      <Reveal delay={0.06}>
-        <HomeSection id="experience" title="Experience">
+      <section className="bg-soft forced-colors:border-y" id="experience">
+        <Container className="flex flex-col gap-8 py-14 sm:py-20">
+          <h2 className="heading heading-lg">Experience</h2>
           <ExperienceList />
-        </HomeSection>
-      </Reveal>
+        </Container>
+      </section>
 
-      <Reveal delay={0.08}>
-        <HomeSection id="certifications" title="Certifications">
-          <CertificationList />
-        </HomeSection>
-      </Reveal>
-    </Container>
+      <section id="certifications">
+        <Container className="grid gap-x-10 gap-y-12 py-14 sm:py-20 md:grid-cols-2">
+          <div className="flex flex-col gap-5">
+            <h2 className="heading text-[2.75rem]">Salesforce certifications</h2>
+            <CertificationList />
+          </div>
+          <div className="flex flex-col gap-5">
+            <h2 className="heading text-[2.75rem]">Education</h2>
+            <EducationList />
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
