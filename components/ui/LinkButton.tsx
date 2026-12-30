@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes } from "react";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { opensInNewTab } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 type LinkButtonVariant = "primary" | "secondary" | "ghost";
@@ -8,7 +10,6 @@ type LinkButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href?: string;
   children: React.ReactNode;
   variant?: LinkButtonVariant;
-  external?: boolean;
   disabledLabel?: string;
 };
 
@@ -18,20 +19,23 @@ const variantClasses: Record<LinkButtonVariant, string> = {
   ghost: "border-transparent bg-transparent text-muted hover:text-foreground",
 };
 
-export function LinkButton({
-  href,
-  children,
-  variant = "secondary",
-  external,
-  disabledLabel = "Coming soon",
-  className,
-  ...props
-}: LinkButtonProps) {
-  const classes = cn(
+export function linkButtonClassName(variant: LinkButtonVariant = "secondary", className?: string) {
+  return cn(
     "inline-flex h-11 items-center justify-center rounded-md border px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     variantClasses[variant],
     className,
   );
+}
+
+export function LinkButton({
+  href,
+  children,
+  variant = "secondary",
+  disabledLabel = "Coming soon",
+  className,
+  ...props
+}: LinkButtonProps) {
+  const classes = linkButtonClassName(variant, className);
 
   if (!href) {
     return (
@@ -41,9 +45,18 @@ export function LinkButton({
     );
   }
 
-  if (external) {
+  if (opensInNewTab(href)) {
     return (
-      <a className={classes} href={href} target="_blank" rel="noreferrer" {...props}>
+      <ExternalLink className={classes} href={href} {...props}>
+        {children}
+      </ExternalLink>
+    );
+  }
+
+  // mailto: and tel: links go straight to the browser rather than through the client-side router.
+  if (!href.startsWith("/") && !href.startsWith("#")) {
+    return (
+      <a className={classes} href={href} {...props}>
         {children}
       </a>
     );

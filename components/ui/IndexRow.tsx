@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { opensInNewTab } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 type IndexRowProps = {
@@ -7,14 +9,13 @@ type IndexRowProps = {
   detail: ReactNode;
   meta?: string;
   href?: string;
-  external?: boolean;
   muted?: boolean;
   id?: string;
   children?: ReactNode;
   className?: string;
 };
 
-export function IndexRow({ name, detail, meta, href, external, muted, id, children, className }: IndexRowProps) {
+export function IndexRow({ name, detail, meta, href, muted, id, children, className }: IndexRowProps) {
   const rowClassName = cn(
     "group/row relative flex flex-col gap-3 border-t border-border py-4 leading-tight transition duration-200 md:flex-row md:items-start",
     href &&
@@ -38,11 +39,11 @@ export function IndexRow({ name, detail, meta, href, external, muted, id, childr
     </>
   );
 
-  if (href && external) {
+  if (href && opensInNewTab(href)) {
     return (
-      <a id={id} className={rowClassName} href={href} target="_blank" rel="noreferrer">
+      <ExternalLink id={id} className={rowClassName} href={href}>
         {content}
-      </a>
+      </ExternalLink>
     );
   }
 

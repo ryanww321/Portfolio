@@ -35,7 +35,7 @@ export default function SiteInfoPage() {
 
           <Reveal delay={0.1}>
             <IndexSection title="Utility">
-              <IndexRow name="Resume" detail="Download the PDF resume attached for this build." href="/resume.pdf" external />
+              <IndexRow name="Resume" detail="Download the PDF resume attached for this build." href="/resume.pdf" />
             </IndexSection>
           </Reveal>
         </div>

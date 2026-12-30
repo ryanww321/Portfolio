@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { siteConfig } from "@/lib/site";
 
 const sectionLinks = [
@@ -19,9 +20,9 @@ export function SiteNav() {
             {link.label}
           </a>
         ))}
-        <a className="font-medium text-foreground transition hover:text-brand" href={siteConfig.resumeUrl} target="_blank" rel="noreferrer">
+        <ExternalLink className="font-medium text-foreground transition hover:text-brand" href={siteConfig.resumeUrl}>
           Resume
-        </a>
+        </ExternalLink>
       </div>
     </nav>
   );

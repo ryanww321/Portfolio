@@ -1,4 +1,6 @@
 import { Container } from "@/components/ui/Container";
+import { EmailLink } from "@/components/ui/EmailLink";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { siteConfig } from "@/lib/site";
 
 const footerLinks = [
@@ -16,14 +18,14 @@ export function Footer() {
         </p>
         <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5 gap-y-2">
           {siteConfig.email ? (
-            <a className="font-medium text-foreground transition hover:text-brand" href={`mailto:${siteConfig.email}`}>
+            <EmailLink className="font-medium text-foreground transition hover:text-brand" email={siteConfig.email}>
               Email
-            </a>
+            </EmailLink>
           ) : null}
           {footerLinks.map((link) => (
-            <a key={link.label} className="font-medium text-foreground transition hover:text-brand" href={link.href} rel="noreferrer" target="_blank">
+            <ExternalLink key={link.label} className="font-medium text-foreground transition hover:text-brand" href={link.href}>
               {link.label}
-            </a>
+            </ExternalLink>
           ))}
         </nav>
       </Container>
