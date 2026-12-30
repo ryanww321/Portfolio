@@ -1,99 +1,43 @@
-# Ryan Whitcomb Portfolio
+# Ryan Whitcomb's portfolio
 
-A compact developer portfolio for Ryan Whitcomb, built around work history, Salesforce architecture, certifications, selected projects, and a transition into AI tools, developer tooling, automation, and crypto product engineering.
+The source for [ryan-whitcomb-portfolio.vercel.app](https://ryan-whitcomb-portfolio.vercel.app): a small, fast site about my work as a Salesforce solutions engineer. It covers Salesforce and Omnistudio delivery, plus modern web work with AI-assisted workflows.
 
-The current site uses a light editorial index inspired by compact work-history pages: narrow content, quiet typography, row dividers, reusable content primitives, and subtle Framer Motion reveals. Work detail pages render resume-backed bullet points, the footer exposes the latest PDF resume, and the placeholder AI chat page is parked for a future site-context assistant.
+## What's here
 
-## Tech Stack
+- A home page with selected engagements, experience and certifications
+- A page for each role at `/work/[slug]`
+- A one-page resume at `/resume.pdf`
 
-- Next.js with App Router
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Vercel deployment target
+## Built with
 
-## Folder Structure
+Next.js (App Router), React, TypeScript and Tailwind CSS, deployed on Vercel. Every page is static.
 
-```txt
-app/
-  chat/
-  site/
-  work/[slug]/
-  layout.tsx
-  page.tsx
-  not-found.tsx
-components/
-  home/
-    HeroLab.tsx
-  layout/
-    Footer.tsx
-    Navbar.tsx
-  work/
-    CertificationRow.tsx
-    ProjectNote.tsx
-    WorkPageShell.tsx
-    WorkRow.tsx
-  ui/
-    Badge.tsx
-    Button.tsx
-    Container.tsx
-    LinkButton.tsx
-    Reveal.tsx
-    SectionHeader.tsx
-data/
-  certifications.ts
-lib/
-  site.ts
-  types.ts
-  utils.ts
-public/
-  resume.pdf
-styles/
-  globals.css
-next.config.ts
-postcss.config.mjs
-tsconfig.json
-eslint.config.mjs
-```
+A few things the code takes care of:
 
-## Local Setup
+- Light and dark themes follow the system setting in CSS alone, so there is no flash of the wrong theme.
+- Pages work without JavaScript, print in full, and respect reduced motion and high contrast settings.
+- The Email links also copy the address, for visitors who have no mail app set up.
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Then open <http://localhost:3000>. `npm run lint` checks the code and `npm run build` makes the production build.
 
-## Development Commands
+## Update the content
 
-```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
-```
+| To change | Edit |
+| --- | --- |
+| Headline and introduction | `components/home/Hero.tsx` |
+| Numbers and engagement cards | `data/highlights.ts` |
+| Roles and their pages | `data/workExperience.ts` |
+| Certifications | `data/certifications.ts` |
+| Name, page title, contact links | `lib/site.ts` |
+| Resume | `public/resume.pdf` |
 
-## Content Updates
+Pushing to `master` deploys the site. Pull requests get their own preview link.
 
-Update portfolio content in these files:
-
-- `data/certifications.ts` for certifications, issuers, dates, and credential links. Salesforce certifications point to the public Trailblazer profile and the Full Stack Web Development certificate points to the Credly badge.
-- `data/workExperience.ts` for homepage work rows and `/work/[slug]` resume bullet points.
-- `lib/site.ts` for navigation, GitHub, LinkedIn, and site metadata.
-- `public/resume.pdf` for the footer PDF resume download.
-
-## Vercel Deployment
-
-1. Push the repository to GitHub.
-2. In Vercel, create a new project from the GitHub repository.
-3. Keep the framework preset as `Next.js`.
-4. Use the default build command:
-
-```bash
-npm run build
-```
-
-5. Use the default output handling for Next.js. No custom output directory is required.
-6. Add environment variables later only if a project demo needs API keys.
+The HTML files, `style.css` and `Assets` folder at the top level are my 2020 bootcamp portfolio, kept from before this version. The current site doesn't use them.
